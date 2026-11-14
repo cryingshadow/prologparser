@@ -80,7 +80,7 @@ public class PrologParser {
                 currentSentence.add(token);
             }
         }
-        if (!currentSentence.isEmpty()) {
+        if (!currentSentence.isEmpty() && !currentSentence.stream().allMatch(token -> token.isLayout())) {
             throw new IOException("Last sentence ended unexpectedly!");
         }
         return sentences;

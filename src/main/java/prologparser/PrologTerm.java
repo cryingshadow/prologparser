@@ -3,7 +3,7 @@ package prologparser;
 import java.util.*;
 import java.util.stream.*;
 
-public class PrologTerm implements TokenListItem {
+public class PrologTerm implements TokenListItem, Comparable<PrologTerm> {
 
     public final List<PrologTerm> arguments;
 
@@ -12,6 +12,27 @@ public class PrologTerm implements TokenListItem {
     public PrologTerm(final String name, final List<PrologTerm> arguments) {
         this.name = name;
         this.arguments = arguments;
+    }
+
+    @Override
+    public int compareTo(final PrologTerm o) {
+        if (o == null) {
+            return 1;
+        }
+        int compare = this.name.compareTo(o.name);
+        if (compare != 0) {
+            return compare;
+        }
+        if (this.arguments.size() != o.arguments.size()) {
+            return this.arguments.size() - o.arguments.size();
+        }
+        for (int i = 0; i < this.arguments.size(); i++) {
+            compare = this.arguments.get(i).compareTo(o.arguments.get(i));
+            if (compare != 0) {
+                return compare;
+            }
+        }
+        return 0;
     }
 
     @Override

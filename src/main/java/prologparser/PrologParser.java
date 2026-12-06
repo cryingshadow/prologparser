@@ -225,7 +225,10 @@ public class PrologParser {
         }
         return new PrologTerm(
             PrologParser.LIST_CONSTRUCTOR,
-            List.of(PrologParser.parseSequence(bracedItems, operators, 999))
+            List.of(
+                PrologParser.parseSequence(bracedItems, operators, 999),
+                new PrologTerm("[]", List.of())
+            )
         );
     }
 

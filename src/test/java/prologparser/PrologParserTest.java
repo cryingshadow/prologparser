@@ -58,6 +58,52 @@ public class PrologParserTest {
                 )
             },
             {
+                new StringReader("p([0],[X|XS]) :- X = 0, XS = [1,2]."),
+                new PrologProgram(
+                    List.of(
+                        new PrologClause(
+                            new PrologTerm(
+                                "p",
+                                List.of(
+                                    new PrologTerm(
+                                        "[|]",
+                                        List.of(new PrologInt("0"), new PrologTerm("[]", List.of()))
+                                    ),
+                                    new PrologTerm("[|]", List.of(new PrologVariable("X"), new PrologVariable("XS")))
+                                )
+                            ),
+                            Optional.of(
+                                new PrologTerm(
+                                    ",",
+                                    List.of(
+                                        new PrologTerm("=", List.of(new PrologVariable("X"), new PrologInt("0"))),
+                                        new PrologTerm(
+                                            "=",
+                                            List.of(
+                                                new PrologVariable("XS"),
+                                                new PrologTerm(
+                                                    "[|]",
+                                                    List.of(
+                                                        new PrologInt("1"),
+                                                        new PrologTerm(
+                                                            "[|]",
+                                                            List.of(new PrologInt("2"), new PrologTerm("[]", List.of()))
+                                                        )
+                                                    )
+                                                )
+                                            )
+                                        )
+                                    )
+                                )
+                            )
+                        )
+                    ),
+                    List.of(),
+                    new OperatorSet(),
+                    List.of()
+                )
+            },
+            {
                 new StringReader("%query: count(g).\ncount(X) :- X < 0, !.\ncount(X) :- Y is X - 1, count(Y)."),
                 new PrologProgram(
                     List.of(
